@@ -1,0 +1,101 @@
+type http_request_result = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type http_header = 
+ record {
+   name: text;
+   value: text;
+ };
+type _ImmutableObjectStorageRefillResult = 
+ record {
+   success: opt bool;
+   topped_up_amount: opt nat;
+ };
+type _ImmutableObjectStorageRefillInformation = record {
+                                                  proposed_top_up_amount:
+                                                   opt nat;};
+type _ImmutableObjectStorageCreateCertificateResult = 
+ record {
+   blob_hash: text;
+   method: text;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UpdateItemRequest = 
+ record {
+   category: text;
+   description: text;
+   id: ItemId;
+   name: text;
+   notes: opt text;
+   photo: ExternalBlob;
+   tags: vec text;
+ };
+type TransformationOutput = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type TransformationInput = 
+ record {
+   context: blob;
+   response: http_request_result;
+ };
+type Timestamp = int;
+type ItemId = nat;
+type Item = 
+ record {
+   category: text;
+   description: text;
+   id: ItemId;
+   name: text;
+   notes: opt text;
+   owner: principal;
+   photo: ExternalBlob;
+   tags: vec text;
+   timestamp: Timestamp;
+ };
+type ExternalBlob = blob;
+type AddItemRequest = 
+ record {
+   category: text;
+   description: text;
+   name: text;
+   notes: opt text;
+   photo: ExternalBlob;
+   tags: vec text;
+ };
+service : {
+  _immutableObjectStorageBlobsAreLive: (hashes: vec blob) -> (vec bool) query;
+  _immutableObjectStorageBlobsToDelete: () -> (vec blob) query;
+  _immutableObjectStorageConfirmBlobDeletion: (blobs: vec blob) -> ();
+  _immutableObjectStorageCreateCertificate: (blobHash: text) ->
+   (_ImmutableObjectStorageCreateCertificateResult);
+  _immutableObjectStorageRefillCashier: (refillInformation:
+   opt _ImmutableObjectStorageRefillInformation) ->
+   (_ImmutableObjectStorageRefillResult);
+  _immutableObjectStorageUpdateGatewayPrincipals: () -> ();
+  _initializeAccessControl: () -> ();
+  addItem: (req: AddItemRequest) -> (Item);
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  deleteItem: (id: ItemId) -> (bool);
+  generateDescription: (imageUrl: text) -> (text);
+  getCallerUserRole: () -> (UserRole) query;
+  getItem: (id: ItemId) -> (opt Item) query;
+  getItems: () -> (vec Item) query;
+  getItemsByCategory: (category: text) -> (vec Item) query;
+  getItemsSortedAlpha: () -> (vec Item) query;
+  isCallerAdmin: () -> (bool) query;
+  listCategories: () -> (vec text) query;
+  searchItems: (searchText: text) -> (vec Item) query;
+  transform: (input: TransformationInput) -> (TransformationOutput) query;
+  updateItem: (req: UpdateItemRequest) -> (opt Item);
+}

@@ -1,0 +1,21 @@
+{
+  "overview": "A personal inventory app for estate documentation. Photograph items with your camera, get AI-generated descriptions and categories automatically, then browse your collection alphabetically or by category. Makes it easy for family members to identify and manage belongings.",
+  "features": [
+    "Camera capture to photograph items",
+    "AI-generated item descriptions and categories",
+    "Sortable and filterable item list",
+    "Search by description or category",
+    "Full item detail view with edit and delete",
+    "Persistent storage across sessions"
+  ],
+  "category": "productivity",
+  "tags": [
+    "inventory",
+    "estate",
+    "camera",
+    "ai",
+    "organization",
+    "family"
+  ],
+  "last_updated": "2026-04-08T23:38:19.452Z"
+}
